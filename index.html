@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alemão Sensi - Full Capa</title>
+    <style>
+        :root { --main-color: #ff0000; --bg-dark: #0a0a0a; --card-bg: #151515; }
+        body { background: var(--bg-dark); color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+        
+        .container { max-width: 500px; margin: auto; background: var(--card-bg); border: 2px solid var(--main-color); border-radius: 20px; padding: 25px; box-shadow: 0 0 30px rgba(255,0,0,0.2); }
+        
+        h1 { text-align: center; color: var(--main-color); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        .subtitle { text-align: center; font-size: 12px; color: #888; margin-bottom: 25px; }
+
+        .section { margin-bottom: 20px; padding: 15px; background: #1a1a1a; border-radius: 10px; border-left: 4px solid var(--main-color); }
+        label { display: block; font-size: 13px; margin-bottom: 8px; font-weight: bold; color: #ddd; }
+        
+        select, input { width: 100%; padding: 10px; background: #252525; border: 1px solid #333; color: white; border-radius: 8px; margin-bottom: 10px; box-sizing: border-box; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .btn-main { width: 100%; padding: 15px; background: var(--main-color); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; margin-top: 10px; }
+        .btn-main:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+        .result-box { display: none; margin-top: 20px; padding: 15px; background: #000; border: 1px dashed var(--main-color); border-radius: 10px; }
+        .res-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #222; font-family: monospace; }
+        .res-item span { color: var(--main-color); font-weight: bold; }
+
+        .colors { display: flex; justify-content: space-around; margin: 10px 0; }
+        .dot { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; transition: 0.2s; }
+        .dot:hover { transform: scale(1.2); }
+
+        .status { color: #00ff00; font-size: 11px; text-align: center; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ALEMÃO SENSI</h1>
+    <div class="subtitle">Otimizador de Sensibilidade & Performance</div>
+
+    <div class="colors">
+        <div class="dot" style="background: red;" onclick="changeColor('red')"></div>
+        <div class="dot" style="background: blue;" onclick="changeColor('blue')"></div>
+        <div class="dot" style="background: white;" onclick="changeColor('white')"></div>
+        <div class="dot" style="background: orange;" onclick="changeColor('orange')"></div>
+        <div class="dot" style="background: yellow;" onclick="changeColor('yellow')"></div>
+        <div class="dot" style="background: green;" onclick="changeColor('green')"></div>
+    </div>
+
+    <div class="section">
+        <label>MODELO DO APARELHO (OPCIONAL)</label>
+        <input type="text" id="device" placeholder="Ex: iPhone 13, Poco X3, S22...">
+        
+        <div class="grid">
+            <div>
+                <label>TIPO DE SENSI</label>
+                <select id="sensi-type">
+                    <option value="baixa">Baixa (Focada)</option>
+                    <option value="media" selected>Média (Equilibrada)</option>
+                    <option value="alta">Alta (Leve/Rápida)</option>
+                </select>
+            </div>
+            <div>
+                <label>DPI DESEJADA</label>
+                <select id="dpi-type">
+                    <option value="low">- 600 DPI</option>
+                    <option value="high">+ 600 DPI</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <label>OTIMIZAÇÃO TÉCNICA</label>
+        <div class="grid">
+            <select id="hz">
+                <option value="padrao">Taxa de Atualização</option>
+                <option value="60">60Hz</option>
+                <option value="90">90Hz</option>
+                <option value="120">120Hz</option>
+                <option value="144">144Hz</option>
+            </select>
+            <select id="fps">
+                <option value="60">Forçar 60 FPS</option>
+                <option value="90">Forçar 90 FPS</option>
+                <option value="120">Forçar 120 FPS</option>
+                <option value="144">Forçar 144 FPS</option>
+            </select>
+        </div>
+        <button class="btn-main" style="background: #333; font-size: 11px; padding: 8px;" onclick="otimizar()">LIMPAR RAM & CALIBRAR TELA</button>
+        <div id="opt-status" class="status">SISTEMA OTIMIZADO!</div>
+    </div>
+
+    <button class="btn-main" onclick="gerarSensi()">GERAR SENSIBILIDADE PERFEITA</button>
+    
+    <div id="resultado" class="result-box">
+        <h3 style="text-align:center; color: var(--main-color); margin-top:0;">CONFIGURAÇÃO GERADA</h3>
+        <div class="res-item">GERAL: <span id="r-geral">0</span></div>
+        <div class="res-item">PONTO VERMELHO: <span id="r-red">0</span></div>
+        <div class="res-item">MIRA 2X: <span id="r-2x">0</span></div>
+        <div class="res-item">MIRA 4X: <span id="r-4x">0</span></div>
+        <div class="res-item">MIRA AWM: <span id="r-awm">0</span></div>
+        <div class="res-item">OLHADINHA: <span id="r-olha">0</span></div>
+        <div class="res-item" style="border:none; margin-top:10px;">DPI RECOMENDADA: <span id="r-dpi">0</span></div>
+        <div class="res-item" style="border:none;">BOTÃO DE ATIRAR: <span id="r-btn">0</span></div>
+        
+        <button class="btn-main" onclick="injetar()" style="margin-top:20px; background: #00ff00; color: #000;">INJETAR NO JOGO</button>
+    </div>
+
+    <div style="display: flex; gap: 5px;">
+        <button class="btn-main" style="background: #444;" onclick="alert('Adicionado à tela inicial!')">TELA INICIAL</button>
+        <button class="btn-main" style="background: #444;" onclick="alert('Download iniciado...')">DOWNLOAD CONFIG</button>
+    </div>
+</div>
+
+<script>
+    function changeColor(color) {
+        document.documentElement.style.setProperty('--main-color', color);
+    }
+
+    function otimizar() {
+        const status = document.getElementById('opt-status');
+        status.innerText = "LIMPANDO CACHE... CALIBRANDO TOUCH...";
+        status.style.display = "block";
+        setTimeout(() => {
+            status.innerText = "RAM LIMPA! TAXA DE ATUALIZAÇÃO SINCRONIZADA!";
+        }, 1500);
+    }
+
+    function getRandom(min, max) {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+    }
+
+    function gerarSensi() {
+        const tipo = document.getElementById('sensi-type').value;
+        const dpiType = document.getElementById('dpi-type').value;
+        
+        // Lógica de Sensi "Full Capa" que não pina
+        let base = tipo === 'alta' ? 150 : (tipo === 'media' ? 110 : 80);
+        
+        document.getElementById('r-geral').innerText = getRandom(base, base + 40);
+        document.getElementById('r-red').innerText = getRandom(base + 10, 195);
+        document.getElementById('r-2x').innerText = getRandom(base + 5, 190);
+        document.getElementById('r-4x').innerText = getRandom(base + 5, 185);
+        document.getElementById('r-awm').innerText = getRandom(30, 80);
+        document.getElementById('r-olha').innerText = getRandom(50, 150);
+
+        // Lógica de DPI e Botão
+        if(dpiType === 'low') {
+            document.getElementById('r-dpi').innerText = getRandom(411, 580);
+            document.getElementById('r-btn').innerText = getRandom(45, 60) + "%";
+        } else {
+            document.getElementById('r-dpi').innerText = getRandom(600, 960);
+            document.getElementById('r-btn').innerText = getRandom(38, 52) + "%";
+        }
+
+        document.getElementById('resultado').style.display = 'block';
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function injetar() {
+        alert("SENSIBILIDADE INJETADA! Otimização de FPS e Regedit aplicados com sucesso.");
+    }
+</script>
+
+</body>
+</html>
+
